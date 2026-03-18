@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GitHub Account Manager</title>
+
+  <!-- Bootstrap (optional but fast) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>GitHub Account Manager</h2>
+      <a href="/logout" class="btn btn-danger">Logout</a>
+    </div>
+
+    <!-- Add account button -->
+    <div class="mb-3">
+      <a href="/github/add" class="btn btn-primary">
+        + Add GitHub Account
+      </a>
+    </div>
+
+    <!-- Accounts table -->
+    <table class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>GitHub Username</th>
+          <th>Profile</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <% if (accounts.length === 0) { %>
+          <tr>
+            <td colspan="3" class="text-center">
+              No GitHub accounts added yet
+            </td>
+          </tr>
+        <% } %>
+
+        <% accounts.forEach(account => { %>
+          <tr>
+            <td><%= account.name %></td>
+            <td><%= account.githubUsername %></td>
+            <td class="d-flex gap-2">
+              <a
+                href="https://github.com/<%= account.githubUsername %>"
+                target="_blank"
+                class="btn btn-sm btn-success"
+                >
+                View Profile
+              </a>
+
+              <form
+                action="/github/delete/<%= account._id %>"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this account?');"
+              >
+              <button type="submit" class="btn btn-sm btn-danger">
+                Delete
+              </button>
+              </form>
+            </td>
+
+          </tr>
+        <% }) %>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>
